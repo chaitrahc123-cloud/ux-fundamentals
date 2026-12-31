@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="780" viewBox="0 0 390 780">
+
+<defs>
+  <style>
+    .bg{fill:#F6F7FB}.panel{fill:#FFFFFF;stroke:#E8EAF2;stroke-width:1}
+    .ink{fill:#20243A}.muted{fill:#7C8298}.accent{fill:#6257D9}
+    .soft{fill:#EEECFF}.line{stroke:#E9EAF1;stroke-width:1}
+    .small{font:12px Arial,sans-serif}.body{font:14px Arial,sans-serif}
+    .heading{font:bold 22px Arial,sans-serif}.subhead{font:bold 15px Arial,sans-serif}
+    .tiny{font:10px Arial,sans-serif}
+  </style>
+</defs>
+
+<rect width="390" height="780" class="bg"/>
+<text x="24" y="34" class="small muted">9:41</text>
+<text x="24" y="82" class="heading ink">Profile</text>
+<text x="24" y="108" class="small muted">Manage your account and preferences.</text>
+
+<circle cx="195" cy="188" r="48" fill="#EEECFF"/>
+<text x="178" y="198" font="bold 28px Arial" fill="#6257D9">A</text>
+<text x="195" y="266" text-anchor="middle" class="subhead ink">Alex Morgan</text>
+<text x="195" y="289" text-anchor="middle" class="small muted">Productivity enthusiast</text>
+<rect x="20" y="326" width="350" height="66" rx="14" class="panel"/>
+<text x="42" y="354" class="body ink">Personal information</text><text x="42" y="374" class="tiny muted">Name, email and preferences</text>
+<rect x="20" y="406" width="350" height="66" rx="14" class="panel"/>
+<text x="42" y="434" class="body ink">Notifications</text><text x="42" y="454" class="tiny muted">Manage reminders</text>
+<rect x="20" y="486" width="350" height="66" rx="14" class="panel"/>
+<text x="42" y="514" class="body ink">Appearance</text><text x="42" y="534" class="tiny muted">Theme and display</text>
+<rect x="20" y="566" width="350" height="66" rx="14" class="panel"/>
+<text x="42" y="594" class="body ink">Help and support</text><text x="42" y="614" class="tiny muted">FAQs and contact</text>
+
+<rect x="12" y="690" width="366" height="72" rx="22" class="panel"/>
+<text x="28" y="728" class="tiny" fill="#9297AA">Home</text><text x="116" y="728" class="tiny" fill="#9297AA">My Tasks</text><text x="204" y="728" class="tiny" fill="#9297AA">Calendar</text><text x="292" y="728" class="tiny" fill="#6257D9">Profile</text>
+</svg>

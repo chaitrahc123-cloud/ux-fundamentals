@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="780" viewBox="0 0 390 780">
+
+<defs>
+  <style>
+    .bg{fill:#F6F7FB}.panel{fill:#FFFFFF;stroke:#E8EAF2;stroke-width:1}
+    .ink{fill:#20243A}.muted{fill:#7C8298}.accent{fill:#6257D9}
+    .soft{fill:#EEECFF}.line{stroke:#E9EAF1;stroke-width:1}
+    .small{font:12px Arial,sans-serif}.body{font:14px Arial,sans-serif}
+    .heading{font:bold 22px Arial,sans-serif}.subhead{font:bold 15px Arial,sans-serif}
+    .tiny{font:10px Arial,sans-serif}
+  </style>
+</defs>
+
+<rect width="390" height="780" class="bg"/>
+<text x="24" y="34" class="small muted">9:41</text>
+<text x="24" y="82" class="heading ink">New task</text>
+<text x="24" y="108" class="small muted">Add a task to your workspace.</text>
+
+<text x="24" y="158" class="subhead ink">Create a task</text>
+<text x="24" y="204" class="small muted">Task name</text><rect x="20" y="216" width="350" height="48" rx="12" class="panel"/><text x="38" y="246" class="body muted">Enter task name</text>
+<text x="24" y="298" class="small muted">Category</text><rect x="20" y="310" width="350" height="48" rx="12" class="panel"/><text x="38" y="340" class="body ink">Design                ⌄</text>
+<text x="24" y="392" class="small muted">Due date</text><rect x="20" y="404" width="350" height="48" rx="12" class="panel"/><text x="38" y="434" class="body ink">Choose a date</text>
+<text x="24" y="486" class="small muted">Notes</text><rect x="20" y="498" width="350" height="86" rx="12" class="panel"/><text x="38" y="526" class="body muted">Add task details...</text>
+<rect x="20" y="614" width="350" height="48" rx="14" fill="#6257D9"/><text x="195" y="644" text-anchor="middle" class="body" fill="#FFFFFF">Save task</text>
+
+<rect x="12" y="690" width="366" height="72" rx="22" class="panel"/>
+<text x="28" y="728" class="tiny" fill="#9297AA">Home</text><text x="116" y="728" class="tiny" fill="#6257D9">My Tasks</text><text x="204" y="728" class="tiny" fill="#9297AA">Calendar</text><text x="292" y="728" class="tiny" fill="#9297AA">Profile</text>
+</svg>

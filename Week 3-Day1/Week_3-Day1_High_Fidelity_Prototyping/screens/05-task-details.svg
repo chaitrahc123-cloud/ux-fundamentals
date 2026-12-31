@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="780" viewBox="0 0 390 780">
+
+<defs>
+  <style>
+    .bg{fill:#F6F7FB}.panel{fill:#FFFFFF;stroke:#E8EAF2;stroke-width:1}
+    .ink{fill:#20243A}.muted{fill:#7C8298}.accent{fill:#6257D9}
+    .soft{fill:#EEECFF}.line{stroke:#E9EAF1;stroke-width:1}
+    .small{font:12px Arial,sans-serif}.body{font:14px Arial,sans-serif}
+    .heading{font:bold 22px Arial,sans-serif}.subhead{font:bold 15px Arial,sans-serif}
+    .tiny{font:10px Arial,sans-serif}
+  </style>
+</defs>
+
+<rect width="390" height="780" class="bg"/>
+<text x="24" y="34" class="small muted">9:41</text>
+<text x="24" y="82" class="heading ink">Task details</text>
+<text x="24" y="108" class="small muted">View task information and checklist.</text>
+
+<rect x="20" y="142" width="350" height="184" rx="18" class="panel"/>
+<rect x="40" y="164" width="70" height="24" rx="12" class="soft"/>
+<text x="53" y="180" class="tiny accent">DESIGN</text>
+<text x="40" y="224" class="subhead ink">Finalize homepage layout</text>
+<text x="40" y="252" class="small muted">Create a clear visual hierarchy and</text><text x="40" y="270" class="small muted">check responsive spacing.</text>
+<text x="40" y="302" class="tiny muted">Due today · 10:30 AM</text>
+<text x="24" y="374" class="subhead ink">Checklist</text>
+<rect x="20" y="402" width="350" height="40" rx="10" class="panel"/><circle cx="44" cy="422" r="8" fill="#EEECFF" stroke="#6257D9"/><text x="64" y="427" class="small ink">Review page structure</text><rect x="20" y="452" width="350" height="40" rx="10" class="panel"/><circle cx="44" cy="472" r="8" fill="#EEECFF" stroke="#6257D9"/><text x="64" y="477" class="small ink">Apply colour tokens</text><rect x="20" y="502" width="350" height="40" rx="10" class="panel"/><circle cx="44" cy="522" r="8" fill="#EEECFF" stroke="#6257D9"/><text x="64" y="527" class="small ink">Check typography</text><rect x="20" y="552" width="350" height="40" rx="10" class="panel"/><circle cx="44" cy="572" r="8" fill="#EEECFF" stroke="#6257D9"/><text x="64" y="577" class="small ink">Share for feedback</text><rect x="20" y="614" width="350" height="48" rx="14" fill="#6257D9"/><text x="195" y="644" text-anchor="middle" class="body" fill="#FFFFFF">Mark as complete</text>
+<rect x="12" y="690" width="366" height="72" rx="22" class="panel"/>
+<text x="28" y="728" class="tiny" fill="#9297AA">Home</text><text x="116" y="728" class="tiny" fill="#6257D9">My Tasks</text><text x="204" y="728" class="tiny" fill="#9297AA">Calendar</text><text x="292" y="728" class="tiny" fill="#9297AA">Profile</text>
+</svg>
