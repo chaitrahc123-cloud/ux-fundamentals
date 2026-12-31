@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskFlow · High Fidelity Prototype</title>
+<style>
+:root{--bg:#f6f7fb;--ink:#20243a;--muted:#7c8298;--accent:#6257d9;--soft:#eeecff;--line:#e8eaf2}
+*{box-sizing:border-box}body{margin:0;background:#e9eaf1;font:15px Arial,sans-serif;color:var(--ink)}
+.shell{max-width:420px;min-height:100vh;margin:auto;background:var(--bg);padding:22px 18px 100px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:26px}
+h1{font-size:25px;margin:0 0 8px}p{color:var(--muted);line-height:1.5;margin:0 0 20px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 4px 14px #2222}
+.hero{background:var(--accent);color:white;border-radius:18px;padding:22px;margin:20px 0}
+.hero p{color:#eeecff;margin:8px 0 0}.pill{display:inline-block;background:var(--soft);color:var(--accent);padding:7px 12px;border-radius:20px;font-size:12px}
+button{border:0;border-radius:12px;background:var(--accent);color:white;padding:13px 16px;font-weight:bold;cursor:pointer}
+.secondary{background:var(--soft);color:var(--accent)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(420px,100%);background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:16px 4px}
+nav button{background:transparent;color:var(--muted);padding:8px;font-size:12px}nav button.active{color:var(--accent);background:var(--soft)}
+.task{display:flex;gap:12px;align-items:center}.dot{width:18px;height:18px;border:2px solid var(--accent);border-radius:50%;flex:none}
+.overlay{display:none;position:fixed;inset:0;background:#17182a88;align-items:center;justify-content:center;padding:20px}
+.dialog{background:white;border-radius:20px;padding:24px;width:min(340px,100%)}.sheet{background:white;border-radius:22px 22px 0 0;padding:24px;width:min(420px,100%);position:absolute;bottom:0}
+.overlay.show{display:flex}.overlay.bottom{align-items:flex-end;padding:0}
+.small{font-size:12px;color:var(--muted)}.progress{height:9px;background:#e5e6f0;border-radius:10px;overflow:hidden}.progress span{display:block;width:60%;height:100%;background:var(--accent)}
+</style></head><body><main class="shell">
+<header><span>9:41</span><span>TaskFlow</span><span>●●●</span></header>
+<section id="screen"></section>
+<nav id="nav"><button data-screen="home">Home</button><button data-screen="tasks">Tasks</button><button data-screen="calendar">Calendar</button><button data-screen="profile">Profile</button></nav>
+</main>
+<div class="overlay" id="modal"><div class="dialog"><div class="row"><h2>Task saved</h2><button class="secondary" onclick="closeOverlay()">✕</button></div><p>Your new task has been added to My Tasks.</p><button onclick="closeOverlay()">Done</button></div></div>
+<div class="overlay bottom" id="sheet"><div class="sheet"><div class="row"><h2>Quick add</h2><button class="secondary" onclick="closeOverlay()">✕</button></div><p>Create a task without leaving your current screen.</p><div class="card">Task name · New design review</div><button onclick="showModal()">Save task</button></div></div>
+<script>
+const pages={
+home:`<h1>Good morning, Alex!</h1><p>Here is your productivity overview.</p><div class="hero"><span class="small" style="color:#e6e3ff">TUESDAY, 12 MAY</span><h2>You're making progress.</h2><p>You have 4 tasks to focus on today.</p></div><div class="row"><b>Today's progress</b><span class="small">3 of 5 complete</span></div><div class="progress"><span></span></div><h3>Upcoming tasks</h3><div class="card task"><i class="dot"></i><div><b>Review project brief</b><div class="small">Design · 10:30 AM</div></div></div><div class="card task"><i class="dot"></i><div><b>Prepare moodboard</b><div class="small">Creative · 2:00 PM</div></div></div><div class="row"><button onclick="go('tasks')">View all tasks</button><button class="secondary" onclick="showSheet()">＋ Quick add</button></div>`,
+tasks:`<h1>My Tasks</h1><p>Keep your work organized.</p><div class="card"><span class="pill">All</span>　In progress　 Completed</div>${taskCard("Finalize homepage layout","Design · Today")}${taskCard("Review user feedback","Research · Tomorrow")}${taskCard("Update component library","UI Kit · Friday")}<button onclick="go('add')">＋ Add task</button>`,
+calendar:`<h1>Calendar</h1><p>Plan your week at a glance.</p><div class="card"><h3>May 2026</h3><div class="row">M　T　W　T　F　S　S</div><hr><div style="line-height:3">　1　2　3　4　5　6　7<br>8　9　10　11　<b style="color:#6257d9">12</b>　13　14<br>15　16　17　18　19　20　21<br>22　23　24　25　26　27　28</div></div><h3>Schedule · May 12</h3><div class="card">10:30　Review project brief</div><div class="card">2:00　Prepare moodboard</div>`,
+profile:`<h1>Profile</h1><p>Manage your account and preferences.</p><div class="card" style="text-align:center;padding:30px"><div class="pill" style="font-size:25px">A</div><h2>Alex Morgan</h2><p>Productivity enthusiast</p></div><div class="card">Personal information　›</div><div class="card">Notifications　›</div><div class="card">Appearance　›</div><div class="card">Help and support　›</div>`,
+details:`<h1>Task details</h1><p>View task information and checklist.</p><div class="card"><span class="pill">DESIGN</span><h2>Finalize homepage layout</h2><p>Create a clear visual hierarchy and check responsive spacing.</p><span class="small">Due today · 10:30 AM</span></div><h3>Checklist</h3>${["Review page structure","Apply colour tokens","Check typography","Share for feedback"].map(x=>`<div class="card">◯　${x}</div>`).join("")}<button onclick="go('tasks')">Mark as complete</button>`,
+add:`<h1>New task</h1><p>Add a task to your workspace.</p><div class="card">Task name<br><input placeholder="Enter task name" style="border:0;padding:12px;width:100%"></div><div class="card">Category　　Design　⌄</div><div class="card">Due date　　Choose a date</div><div class="card">Notes<br><textarea placeholder="Add task details..." style="border:0;width:100%;padding:10px"></textarea></div><button onclick="showModal()">Save task</button>`,
+updates:`<h1>Updates</h1><p>Stay informed about your tasks.</p><div class="card"><b>Task reminder</b><p>Review project brief · 10:00 AM</p></div><div class="card"><b>Task completed</b><p>Prepare project outline · Yesterday</p></div><div class="card"><b>Weekly summary</b><p>You completed 8 tasks this week.</p></div>`,
+search:`<h1>Search results</h1><p>Tasks matching your search.</p>${taskCard("Finalize homepage layout","Design · Today")}${taskCard("Update component library","UI Kit · Friday")}`
+};
+function taskCard(a,b){return `<div class="card task" onclick="go('details')" style="cursor:pointer"><i class="dot"></i><div><b>${a}</b><div class="small">${b}</div></div><span>›</span></div>`}
+function go(id){document.getElementById('screen').innerHTML=pages[id];document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));}
+function showModal(){document.getElementById('modal').classList.add('show')}
+function showSheet(){document.getElementById('sheet').classList.add('show')}
+function closeOverlay(){document.querySelectorAll('.overlay').forEach(x=>x.classList.remove('show'))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.screen));
+go('home');
+</script></body></html>
