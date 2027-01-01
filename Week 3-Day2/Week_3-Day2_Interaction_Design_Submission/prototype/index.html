@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro-interactions Prototype</title>
+<style>
+:root{--ink:#20243a;--muted:#737990;--bg:#f5f6fb;--purple:#6257d9;--line:#e6e8f1;--green:#16865b;--red:#c23b4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,Segoe UI,sans-serif;color:var(--ink)}
+main{max-width:900px;margin:38px auto;padding:0 20px}h1{margin-bottom:6px}.intro{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px #252b4810}
+h2{font-size:18px;margin:0 0 8px}.hint{color:var(--muted);font-size:14px;margin:0 0 18px}
+button,input{font:inherit}button{border:0;border-radius:11px;padding:11px 16px;background:var(--purple);color:white;font-weight:650;cursor:pointer;transition:transform .15s,background .15s}
+button:active,.pressed{transform:scale(.95);background:#4940b5}
+input{width:100%;padding:11px 12px;border:1px solid #cfd3e2;border-radius:10px;margin:8px 0 12px;outline:none}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6257d922}
+.msg{min-height:24px;font-size:14px;margin:10px 0 0}.success{color:var(--green)}.error{color:var(--red)}
+.shake{animation:shake .36s ease}@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.spinner{width:27px;height:27px;border:3px solid #e6e4fb;border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:middle;margin-right:9px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loadrow{display:flex;align-items:center;min-height:44px}.hidden{display:none}
+.switch{display:inline-flex;align-items:center;gap:12px;background:transparent;color:var(--ink);padding:0}
+.track{width:48px;height:28px;border-radius:20px;background:#c9ccda;padding:3px;transition:background .18s}
+.thumb{width:22px;height:22px;background:white;border-radius:50%;display:block;transition:transform .18s;box-shadow:0 1px 3px #0002}
+.switch[aria-checked="true"] .track{background:var(--purple)}.switch[aria-checked="true"] .thumb{transform:translateX(20px)}
+button:focus-visible{outline:3px solid #aaa4ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body><main>
+<h1>Micro-interactions</h1><p class="intro">Explore five interface interactions and their system feedback.</p>
+<div class="grid">
+<section class="card"><h2>1. Button press</h2><p class="hint">Press to see immediate feedback.</p><button id="pressBtn">Press me</button><p class="msg" id="pressMsg" aria-live="polite"></p></section>
+<section class="card"><h2>2 &amp; 3. Form success / error</h2><p class="hint">Submit empty to see an error, or enter a name for success.</p><form id="demoForm" novalidate><label for="name">Your name</label><input id="name" placeholder="Enter your name"><button type="submit">Submit form</button><p class="msg" id="formMsg" aria-live="polite"></p></form></section>
+<section class="card"><h2>4. Loading spinner</h2><p class="hint">A restrained looping animation with a status label.</p><button id="loadBtn">Preview loading</button><div class="loadrow"><span id="spinner" class="spinner hidden" aria-hidden="true"></span><span class="msg" id="loadMsg" role="status">Ready when you are.</span></div></section>
+<section class="card"><h2>5. Toggle switch</h2><p class="hint">Turn notifications on or off.</p><button class="switch" id="toggle" role="switch" aria-checked="false"><span class="track"><span class="thumb"></span></span><span id="toggleLabel">Notifications off</span></button></section>
+</div></main>
+<script>
+const pressBtn=document.querySelector('#pressBtn');
+pressBtn.addEventListener('click',()=>{document.querySelector('#pressMsg').textContent='Button press received.';pressBtn.classList.add('pressed');setTimeout(()=>pressBtn.classList.remove('pressed'),160)});
+const form=document.querySelector('#demoForm'),nameInput=document.querySelector('#name'),formMsg=document.querySelector('#formMsg');
+form.addEventListener('submit',e=>{e.preventDefault();formMsg.className='msg';if(!nameInput.value.trim()){nameInput.classList.remove('shake');void nameInput.offsetWidth;nameInput.classList.add('shake');formMsg.textContent='Please enter your name.';formMsg.classList.add('error');nameInput.focus()}else{formMsg.textContent='Success! Your form was submitted.';formMsg.classList.add('success')}});
+document.querySelector('#loadBtn').addEventListener('click',()=>{const spinner=document.querySelector('#spinner'),msg=document.querySelector('#loadMsg'),btn=document.querySelector('#loadBtn');btn.disabled=true;spinner.classList.remove('hidden');msg.textContent='Loading preview…';setTimeout(()=>{spinner.classList.add('hidden');msg.textContent='Preview loaded successfully.';btn.disabled=false},1500)});
+const toggle=document.querySelector('#toggle');toggle.addEventListener('click',()=>{const on=toggle.getAttribute('aria-checked')!=='true';toggle.setAttribute('aria-checked',String(on));document.querySelector('#toggleLabel').textContent=on?'Notifications on':'Notifications off'});
+</script></body></html>

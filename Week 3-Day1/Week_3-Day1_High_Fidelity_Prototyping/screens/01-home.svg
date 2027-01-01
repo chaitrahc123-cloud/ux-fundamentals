@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="780" viewBox="0 0 390 780">
+
+<defs>
+  <style>
+    .bg{fill:#F6F7FB}.panel{fill:#FFFFFF;stroke:#E8EAF2;stroke-width:1}
+    .ink{fill:#20243A}.muted{fill:#7C8298}.accent{fill:#6257D9}
+    .soft{fill:#EEECFF}.line{stroke:#E9EAF1;stroke-width:1}
+    .small{font:12px Arial,sans-serif}.body{font:14px Arial,sans-serif}
+    .heading{font:bold 22px Arial,sans-serif}.subhead{font:bold 15px Arial,sans-serif}
+    .tiny{font:10px Arial,sans-serif}
+  </style>
+</defs>
+
+<rect width="390" height="780" class="bg"/>
+<text x="24" y="34" class="small muted">9:41</text>
+<text x="24" y="82" class="heading ink">Good morning, Alex</text>
+<text x="24" y="108" class="small muted">Here is your productivity overview.</text>
+
+<rect x="20" y="136" width="350" height="124" rx="18" fill="#6257D9"/>
+<text x="40" y="170" class="small" fill="#E6E3FF">TUESDAY, 12 MAY</text>
+<text x="40" y="202" font="bold 22px Arial" fill="#FFFFFF">Good morning!</text>
+<text x="40" y="228" class="small" fill="#F0EEFF">You have 4 tasks to focus on today.</text>
+<text x="24" y="300" class="subhead ink">Today's progress</text>
+<rect x="24" y="316" width="342" height="12" rx="6" fill="#E5E6F0"/>
+<rect x="24" y="316" width="205" height="12" rx="6" fill="#6257D9"/>
+<text x="24" y="350" class="small muted">3 of 5 tasks completed</text>
+<text x="24" y="392" class="subhead ink">Upcoming tasks</text>
+<rect x="20" y="408" width="350" height="68" rx="14" class="panel"/>
+<circle cx="46" cy="442" r="9" fill="#EEECFF" stroke="#6257D9"/>
+<text x="66" y="437" class="body ink">Review project brief</text><text x="66" y="457" class="tiny muted">Design · 10:30 AM</text>
+<rect x="20" y="488" width="350" height="68" rx="14" class="panel"/>
+<circle cx="46" cy="522" r="9" fill="#EEECFF" stroke="#6257D9"/>
+<text x="66" y="517" class="body ink">Prepare moodboard</text><text x="66" y="537" class="tiny muted">Creative · 2:00 PM</text>
+<rect x="20" y="568" width="350" height="68" rx="14" class="panel"/>
+<circle cx="46" cy="602" r="9" fill="#EEECFF" stroke="#6257D9"/>
+<text x="66" y="597" class="body ink">Team check-in</text><text x="66" y="617" class="tiny muted">Meeting · 4:00 PM</text>
+
+<rect x="12" y="690" width="366" height="72" rx="22" class="panel"/>
+<text x="28" y="728" class="tiny" fill="#6257D9">Home</text><text x="116" y="728" class="tiny" fill="#9297AA">My Tasks</text><text x="204" y="728" class="tiny" fill="#9297AA">Calendar</text><text x="292" y="728" class="tiny" fill="#9297AA">Profile</text>
+</svg>
